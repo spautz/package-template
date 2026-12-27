@@ -76,22 +76,6 @@ run_command() {
   "$@"
 }
 
-# `pnpm dlx` will create a lockfile if it doesn't exist yet, and there's no good way to prevent this
-# (as of pnpm 11.5.0) -- so we'll manually restore the prior lockfile state after it runs.
-run_command_pnpm_dlx() {
-  (
-    if [ ! -f "./pnpm-lock.yaml" ]; then
-      trap 'rm -f ./pnpm-lock.yaml' EXIT
-    fi
-
-    printf '+ '
-    printf '%q ' pnpm dlx "$@"
-    printf '\n'
-
-    pnpm dlx "$@"
-  )
-}
-
 read_package_version_with_retry() {
   local PACKAGE_SPEC="$1"
   local EXPECTED_VERSION="$2"
@@ -115,6 +99,22 @@ read_package_version_with_retry() {
 
     sleep 2
   done
+}
+
+# Commands like `pnpm dlx` and `pnpm doctor` will create a lockfile even if none
+# exists yet, and there's no good way to prevent this (as of pnpm 12.31).
+# So, use these helpers to record and persist the lockfile's presence or absence
+# and restore it after the command has finished.
+save_lockfile_state() {
+  if [ -z "${SAVED_LOCKFILE_STATE:-}" ]; then
+    if [ -f ./pnpm-lock.yaml ]; then SAVED_LOCKFILE_STATE=true; else SAVED_LOCKFILE_STATE=false; fi
+    export SAVED_LOCKFILE_STATE
+  fi
+}
+
+restore_lockfile_state() {
+  "${SAVED_LOCKFILE_STATE:?call save_lockfile_state first}" || rm -f ./pnpm-lock.yaml
+    unset SAVED_LOCKFILE_STATE
 }
 
 ###############################################################################

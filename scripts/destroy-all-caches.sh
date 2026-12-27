@@ -44,7 +44,9 @@ fi
 if command_exists jest; then
   run_command jest --clearCache
 else
-  run_command_pnpm_dlx jest --clearCache
+  save_lockfile_state
+  run_command pnpm dlx jest --clearCache
+  restore_lockfile_state
 fi
 
 if command_exists pnpm; then

@@ -26,10 +26,10 @@ if ! command_exists pnpm; then
   exit 1
 fi
 
+save_lockfile_state
 run_command pnpm doctor
-
-# Validate against engines set in the workspace package.json
-run_command_pnpm_dlx check-node-version --package --print
+run_command pnpm dlx check-node-version --package --print
+restore_lockfile_state
 
 ###################################################################################################
 # Standard teardown for all scripts
