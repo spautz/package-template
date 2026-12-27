@@ -1,0 +1,8 @@
+"@spautz/basic-library-template@0.5.1":
+  dir: packages/basic-library-template
+  intents:
+    - curvy-forks-perform
+"@spautz/react-library-template@0.5.1":
+  dir: packages/react-library-template
+  intents:
+    - curvy-forks-perform

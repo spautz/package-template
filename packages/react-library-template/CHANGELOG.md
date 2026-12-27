@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Patch Changes
+
+- Update dependencies and switch back from Beachball to pnpm change for changelog management
+
 ## 0.5.0
 
 ### Minor Changes
