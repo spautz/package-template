@@ -64,11 +64,6 @@ enable_trace() {
 # This simply echoes and then runs a command. It's just an alternative to turning on echo globally (set -x)
 # so that we get cleaner output.
 run_command() {
-  if [[ ${1:-} == "pnpm" && ${2:-} == "dlx" ]]; then
-    echo "Use run_command_pnpm_dlx instead of run_command for pnpm dlx invocations." >&2
-    return 1
-  fi
-
   printf '+ '
   printf '%q ' "$@"
   printf '\n'
