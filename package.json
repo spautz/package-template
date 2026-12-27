@@ -83,7 +83,7 @@
     "@arethetypeswrong/cli": "catalog:packages",
     "@biomejs/biome": "2.5.15",
     "beachball": "2.66.0",
-    "glob": "13.0.7",
+    "glob": "14.0.6",
     "husky": "9.1.7",
     "jsdom": "31.2.0",
     "lint-staged": "17.6.1",
