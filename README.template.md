@@ -39,5 +39,5 @@ Description here.
 
 ## Demo Apps
 
-* [Hello-World CLI](https://github.com/spautz/package-template/blob/main/demos/hello-world-cli/)
-* [Hello-World UI](https://github.com/spautz/package-template/blob/main/demos/hello-world-ui/)
+- [Hello-World CLI](https://github.com/spautz/package-template/blob/main/demos/hello-world-cli/)
+- [Hello-World UI](https://github.com/spautz/package-template/blob/main/demos/hello-world-ui/)

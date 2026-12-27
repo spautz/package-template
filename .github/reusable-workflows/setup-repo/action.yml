@@ -7,11 +7,11 @@ inputs:
   use-lockfile:
     description: Whether or not to honor pnpm-lock.yaml or other lockfiles
     required: true
-    default: 'true'
+    default: "true"
   enable-package-manager-cache:
     description: Whether or not to restore package-manager caches via setup-node
     required: true
-    default: 'true'
+    default: "true"
 
 runs:
   using: composite
@@ -36,24 +36,24 @@ runs:
       if: ${{ inputs.node-version == 'nvmrc' && steps.flags.outputs.use-cache == 'true' }}
       with:
         node-version-file: .nvmrc
-        registry-url: 'https://registry.npmjs.org'
-        cache: 'pnpm'
+        registry-url: "https://registry.npmjs.org"
+        cache: "pnpm"
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       if: ${{ inputs.node-version == 'nvmrc' && steps.flags.outputs.use-cache != 'true' }}
       with:
         node-version-file: .nvmrc
-        registry-url: 'https://registry.npmjs.org'
+        registry-url: "https://registry.npmjs.org"
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       if: ${{ inputs.node-version != 'nvmrc' && steps.flags.outputs.use-cache == 'true' }}
       with:
         node-version: ${{ inputs.node-version }}
-        registry-url: 'https://registry.npmjs.org'
-        cache: 'pnpm'
+        registry-url: "https://registry.npmjs.org"
+        cache: "pnpm"
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       if: ${{ inputs.node-version != 'nvmrc' && steps.flags.outputs.use-cache != 'true' }}
       with:
         node-version: ${{ inputs.node-version }}
-        registry-url: 'https://registry.npmjs.org'
+        registry-url: "https://registry.npmjs.org"
 
     - name: Remove lockfile to loosen dependency tree
       if: ${{ inputs.use-lockfile == 'false' }}

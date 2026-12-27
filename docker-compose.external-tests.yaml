@@ -1,5 +1,4 @@
 services:
-
   bun-vite5:
     profiles: ["bun-vite5"]
     build:

@@ -10,7 +10,7 @@ on:
       promote-to-tag:
         description: npm dist-tag to promote to; blank or same as npm-tag skips promotion
         required: false
-        default: ''
+        default: ""
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

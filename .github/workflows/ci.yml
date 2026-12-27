@@ -95,8 +95,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        external-test-name:
-          [
+        external-test-name: [
             bun-vite5,
             cra4-react16,
             cra5-react18,

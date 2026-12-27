@@ -6,10 +6,11 @@ A simple web app to demonstrate
 (the packages in this repo).
 
 In-workspace demo apps are used:
-* To demo and document the package from a consumer's perspective
-* For CI checks, exercising the package from outside to ensure it works properly
-* As a harness for local dev work
-* As a potential deployment for a live public demo
+
+- To demo and document the package from a consumer's perspective
+- For CI checks, exercising the package from outside to ensure it works properly
+- As a harness for local dev work
+- As a potential deployment for a live public demo
 
 [![build status](https://github.com/spautz/package-template/actions/workflows/ci.yml/badge.svg)](https://github.com/spautz/package-template/actions)
 [![test coverage](https://img.shields.io/coveralls/github/spautz/package-template/main.svg)](https://coveralls.io/github/spautz/package-template?branch=main)
