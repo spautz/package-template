@@ -40,7 +40,7 @@ catalogs:
   # Shared = aligned between packages and demos
   # (There are some dependencies in common between packages/demos which are not aligned)
   shared:
-    "@testing-library/jest-dom": 7.0.1
+    "@testing-library/jest-dom": 8.0.0
     "@testing-library/react": 16.3.3
     "@vitest/coverage-v8": 5.1.0
     "@vitest/ui": 5.1.0
